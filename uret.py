@@ -150,6 +150,7 @@ def sayfa(baslik, aciklama, yol, icerik, kunye, altbilgi, genis=False, vitrin=Fa
 </div>
 <script src="{varlik("site.js")}"></script>
 <script src="{varlik("sayac.js")}" defer></script>
+<script data-site="tools" defer src="https://sayac.vumatech.net/v1/t.js"></script>
 {vitrin_betigi}
 </body>
 </html>
