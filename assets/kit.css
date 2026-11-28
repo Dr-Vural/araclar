@@ -204,6 +204,16 @@ h1.view{font-family:var(--disp);font-size:33px;font-weight:600;margin:0 0 10px;
 .foot li{margin-bottom:7px}
 .foot a{color:var(--ink-2);text-decoration:none}
 .foot a:hover{color:var(--accent)}
+.foot .follow-h{margin-top:20px}
+.foot .social{display:flex;gap:10px;flex-wrap:wrap}
+.foot .social a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;
+  border:1px solid var(--line);border-radius:999px;color:var(--ink);font-size:14px;
+  transition:border-color .15s,color .15s}
+.foot .social a:hover,.foot .social a:focus-visible{border-color:var(--accent);color:var(--accent)}
+.foot .social svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round;flex:none}
+.foot .social svg path,.foot .social svg .dot{fill:currentColor;stroke:none}
+@media(prefers-reduced-motion:reduce){.foot .social a{transition:none}}
 .foot .base{border-top:1px solid var(--line-2);padding-top:16px;
   display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;
   font-size:12.5px;color:var(--ink-3)}

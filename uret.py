@@ -52,6 +52,12 @@ ERKEN_BETIK = """<script>
 }catch(e){document.documentElement.setAttribute("data-theme","light");}})();
 </script>"""
 
+KURUM = json.dumps({
+    "@context": "https://schema.org", "@type": "Organization", "name": "VuMaTech",
+    "url": "https://vumatech.net", "logo": ALAN + "/favicon.svg",
+    "sameAs": ["https://www.instagram.com/vumatechnet/", "https://www.facebook.com/vumatech"],
+}, ensure_ascii=False)
+
 GERI = '<a class="back" href="/" data-i18n="back">← bütün araçlar</a>'
 
 GIZLILIK_NOTU = (
@@ -121,6 +127,7 @@ def sayfa(baslik, aciklama, yol, icerik, kunye, altbilgi, genis=False, vitrin=Fa
     kanonik = ALAN + yol
     e = html.escape
     vitrin_betigi = f'<script src="{varlik("vitrin.js")}"></script>' if vitrin else ""
+    kurum = f'<script type="application/ld+json">{KURUM}</script>\n' if yol == "/" else ""
     return f"""<!DOCTYPE html>
 <html lang="tr"{' class="wide"' if genis else ''}>
 <head>
@@ -140,7 +147,7 @@ def sayfa(baslik, aciklama, yol, icerik, kunye, altbilgi, genis=False, vitrin=Fa
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONT}">
 <link rel="stylesheet" href="{varlik("kit.css")}">
-{ERKEN_BETIK}
+{kurum}{ERKEN_BETIK}
 </head>
 <body>
 <div class="shell">
