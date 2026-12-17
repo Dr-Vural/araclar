@@ -164,6 +164,52 @@ def sayfa(baslik, aciklama, yol, icerik, kunye, altbilgi, genis=False, vitrin=Fa
 """
 
 
+IKON = {
+    "img": "M3 5h18v14H3z M3 16l5-5 4 4 3-3 6 6 M8.5 9.5a1 1 0 1 0 0-.01",
+    "doc": "M6 2h8l4 4v16H6z M14 2v5h4",
+    "text": "M4 6h16 M4 12h16 M4 18h10",
+    "gen": "M12 3v3 M12 18v3 M3 12h3 M18 12h3 M5.6 5.6l2.1 2.1 M16.3 16.3l2.1 2.1 "
+           "M5.6 18.4l2.1-2.1 M16.3 7.7l2.1-2.1 M12 8.5A3.5 3.5 0 1 0 12 15.5 3.5 3.5 0 1 0 12 8.5",
+    "calc": "M5 2h14v20H5z M8 6h8 M8 11h2 M14 11h2 M8 16h2 M14 16h2",
+    "code": "M8 6l-5 6 5 6 M16 6l5 6-5 6",
+}
+
+
+def ikon(k):
+    yollar = (IKON.get(k) or IKON["gen"]).split(" M")
+    yollar = [y if i == 0 else "M" + y for i, y in enumerate(yollar)]
+    return ('<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'
+            + "".join(f'<path d="{y}"/>' for y in yollar) + "</svg>")
+
+
+def kart(a, baslik_etiketi="h2"):
+    """vitrin.js ile aynı kart yapısı.
+
+    Ana sayfada betik çalışınca ızgara yeniden çizilir; bu kartlar betiği
+    çalıştırmayan tarayıcılar ve arama motorları içindir. Böylece her araç
+    sayfasına ana sayfadan düz bir bağlantı gider.
+    """
+    e = html.escape
+    return (f'<div class="card-wrap"><a class="card" href="/araclar/{a["slug"]}/">'
+            f'{ikon(a["ikon"])}<{baslik_etiketi}>{e(a["baslik"])}</{baslik_etiketi}>'
+            f'<p>{e(a["aciklama"])}</p>'
+            f'<span class="meta"><span class="tag">{e(a["kategori"])}</span>'
+            f'<span class="free">ücretsiz</span></span></a></div>')
+
+
+def benzerler(a, araclar, adet=6):
+    """Aynı kategoriden, alfabetik sırada araçtan sonra gelenler; liste başa sarar."""
+    ayni = [x for x in araclar if x["kategori"] == a["kategori"]]
+    i = ayni.index(a)
+    sec = (ayni[i + 1:] + ayni[:i])[:adet]
+    if not sec:
+        return ""
+    return ('<section class="related">\n'
+            '<h2 class="related-h" data-i18n="related">Benzer araçlar</h2>\n'
+            f'<div class="grid">{"".join(kart(x, "h3") for x in sec)}</div>\n'
+            '</section>')
+
+
 def vitrin_betigi_uret(araclar):
     """Katalogu vitrin betiğine gömer; sayfa ek bir istek yapmaz."""
     sablon = oku("assets", "vitrin.js")
@@ -194,6 +240,10 @@ def main():
     bag = " · ".join(f'<a href="/{p["slug"]}/">{html.escape(p["baslik"])}</a>' for p in sayfalar)
     altbilgi = altbilgi.replace("{SAYFA_BAGLANTILARI}", f"<span>{bag} · </span>")
     ana = ana.replace("href='CEVRIMDISI_ZIP_BAGLANTISI'", f'href="{ZIP}" download')
+    kartlar = "".join(kart(a) for a in araclar)
+    eski = "<div class='grid' id='vitrin'></div>"
+    assert ana.count(eski) == 1
+    ana = ana.replace(eski, f"<div class='grid' id='vitrin'>{kartlar}</div>")
 
     yaz("index.html", sayfa("VuMaTech Tools — tarayıcınızda çalışan ücretsiz araçlar",
                             ANA_ACIKLAMA, "/", ana, kunye, altbilgi, vitrin=True))
@@ -201,7 +251,7 @@ def main():
     for a in araclar:
         govde = govde_hazirla(oku("icerik", "araclar", f'{a["slug"]}.html'))
         icerik = (f'{GERI}\n<h1 class="view">{html.escape(a["baslik"])}</h1>\n{GIZLILIK_NOTU}\n'
-                  f'<div class="tk">\n{govde}\n</div>')
+                  f'<div class="tk">\n{govde}\n</div>\n{benzerler(a, araclar)}')
         yaz(f'araclar/{a["slug"]}/index.html',
             sayfa(a["baslik"], a["aciklama"] or ANA_ACIKLAMA,
                   f'/araclar/{a["slug"]}/', icerik, kunye, altbilgi, genis=True))

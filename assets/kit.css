@@ -177,6 +177,14 @@ body.wide .shell{max-width:1320px}
       color:var(--accent);text-transform:uppercase}
 .empty{grid-column:1/-1;padding:48px 0;text-align:center;color:var(--ink-3)}
 
+/* araç sayfasının altındaki benzer araçlar */
+.related{margin:44px 0 0;padding-top:26px;border-top:1px solid var(--line)}
+.related-h{font-family:var(--mono);font-size:11px;letter-spacing:.08em;font-weight:500;
+  text-transform:uppercase;color:var(--ink-3);margin:0 0 16px}
+.related .card h3{font-family:var(--disp);font-size:17px;font-weight:600;margin:0 0 7px;
+  letter-spacing:-.015em;line-height:1.25}
+.related .card{padding:20px}
+
 /* ---------- araç sayfası başlığı ---------- */
 .back{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);
       font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;
