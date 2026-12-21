@@ -70,3 +70,7 @@
 /p/hakkinda.html  /hakkinda/  301
 /p/gizlilik-ve-kvkk.html  /gizlilik-ve-kvkk/  301
 /p/*  /  301
+
+# Yönetim adresi standardı: /admin, /yonetim sayfasına gider
+/admin    /yonetim  301
+/admin/*  /yonetim  301
